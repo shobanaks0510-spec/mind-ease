@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="sage">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MindEase — Stress Relief & Emotional Wellness Platform</title>
+  <meta name="description" content="A gentle, personalized emotional wellness and stress relief sanctuary. Track moods, practice guided breathing, assess stress levels, and build calm habits.">
+
+  <!-- Google Fonts: Plus Jakarta Sans & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js for beautiful trend visualizations (with native Canvas fallback) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/activities.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/landing.css">
+  <link rel="stylesheet" href="css/games.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       LOGIN & AUTHENTICATION SCREEN (Shown First Upon Entering)
+       Matching exact purple-cyan gradient & clean white card
+       ========================================================================== -->
+  <div id="login-screen">
+    <div class="login-card">
+      <h2 id="login-card-title" class="login-title">Login</h2>
+
+      <form id="login-form">
+        <!-- Username Field -->
+        <div class="login-form-group">
+          <label class="login-label" for="login-username">Username</label>
+          <div class="login-input-wrap">
+            <span class="login-input-icon">👤</span>
+            <input type="text" id="login-username" class="login-input" placeholder="Type your username" required autocomplete="username">
+          </div>
+        </div>
+
+        <!-- Password Field -->
+        <div class="login-form-group">
+          <label class="login-label" for="login-password">Password</label>
+          <div class="login-input-wrap">
+            <span class="login-input-icon">🔒</span>
+            <input type="password" id="login-password" class="login-input" placeholder="Type your password" required autocomplete="current-password">
+          </div>
+        </div>
+
+        <!-- Forgot Password Link -->
+        <a href="#" id="login-forgot-link" class="login-forgot-link">Forgot password?</a>
+
+        <!-- Gradient Pill Submit Button -->
+        <button type="submit" id="login-submit-btn" class="login-submit-btn">
+          LOGIN
+        </button>
+      </form>
+
+      <!-- Social Logins Divider -->
+      <div class="login-divider-text">Or Sign Up Using</div>
+
+      <!-- Social Icons Group -->
+      <div class="login-social-group">
+        <button type="button" class="login-social-btn fb" data-provider="Facebook" title="Sign in with Facebook">f</button>
+        <button type="button" class="login-social-btn tw" data-provider="Twitter" title="Sign in with Twitter">𝕏</button>
+        <button type="button" class="login-social-btn gg" data-provider="Google" title="Sign in with Google">G</button>
+      </div>
+
+      <!-- Bottom Sign Up Switcher -->
+      <div class="login-bottom-section">
+        <span id="login-bottom-text" class="login-bottom-text">Or Sign Up Using</span>
+        <button type="button" id="login-signup-toggle" class="login-signup-toggle">SIGN UP</button>
+        <button type="button" id="login-guest-btn" class="login-guest-btn">Continue as Guest Explorer →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       HERO LANDING SCREEN (Shown Right After Login)
+       Matching exact minimal dark design with (=) Menu, giant typography & Let's start
+       ========================================================================== -->
+  <div id="hero-landing-view" class="hidden">
+    <!-- Top Bar -->
+    <div class="landing-top-bar" style="justify-content: flex-end;">
+      <button type="button" id="landing-theme-btn" class="landing-theme-toggle" title="Toggle Calm Theme">
+        ☼
+      </button>
+    </div>
+
+    <!-- Center Hero Content -->
+    <div class="landing-hero-center">
+      <h1 class="landing-title">
+        <div class="landing-title-row">
+          <span class="landing-cursor-icon">▲</span>
+          <span>We heal the Mind</span>
+        </div>
+        <div>You live the life</div>
+      </h1>
+
+      <p class="landing-subtitle">
+        MindEase is your personal emotional sanctuary — clinically-informed stress relief, daily mood check-ins, and guided calm whenever you need it.
+      </p>
+
+      <button type="button" id="landing-lets-start-btn" class="landing-start-btn">
+        <div class="landing-start-icon">→</div>
+        <span>Let's start</span>
+      </button>
+    </div>
+
+    <!-- Bottom Balance spacer -->
+    <div style="height: 40px;"></div>
+  </div>
+
+  <!-- ==========================================================================
+       MAIN MIND EASE APPLICATION CONTENT (Opened after clicking 'Let's start')
+       ========================================================================== -->
+  <div id="main-app-content">
+
+  <!-- Ambient Floating Particle Canvas Background -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <nav class="navbar glass-panel">
+    <div style="display: flex; align-items: center; gap: 1rem;">
+      <a href="#" class="brand" onclick="App.navigate('home')">
+        <div class="brand-icon">🌱</div>
+        <span>MindEase</span>
+      </a>
+    </div>
+
+    <div class="nav-actions">
+      <!-- Logged In User Pill -->
+      <div id="user-nav-profile" class="user-nav-profile" style="display: none;">
+        <span id="nav-user-avatar" class="user-nav-avatar">U</span>
+        <span id="nav-username">User</span>
+        <button id="nav-logout-btn" class="btn-logout" title="Log Out">⎋</button>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="theme-selector" title="Choose Theme">
+        <div class="theme-dot active" data-theme-val="sage" title="Gentle Sage"></div>
+        <div class="theme-dot" data-theme-val="ocean" title="Tranquil Ocean"></div>
+        <div class="theme-dot" data-theme-val="lavender" title="Soft Lavender"></div>
+        <div class="theme-dot" data-theme-val="dark" title="Midnight Calm"></div>
+      </div>
+
+      <!-- Emergency SOS Button -->
+      <button class="btn btn-sos" id="sos-nav-btn" title="Emergency Support & Crisis Resources">
+        SOS Help
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- ==========================================================================
+         SECTION 1: HOME PAGE
+         ========================================================================== -->
+    <section id="section-home" class="section active">
+      <!-- Hero Banner -->
+      <div class="glass-panel" style="padding: 3rem 2rem; margin-bottom: 2.5rem; text-align: center; border-radius: var(--radius-lg); position: relative; overflow: hidden;">
+        <div style="max-width: 760px; margin: 0 auto;">
+          <span class="badge" style="margin-bottom: 1rem;">🌿 Your Daily Emotional Sanctuary</span>
+          <h1 id="hero-greeting" style="margin-bottom: 0.85rem;">Welcome to MindEase.</h1>
+          <p id="daily-quote" style="font-size: 1.15rem; font-style: italic; color: var(--text-muted); margin-bottom: 2rem; line-height: 1.6;">
+            “Within you, there is a stillness and a sanctuary to which you can retreat at any time.”
+          </p>
+
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <button class="btn btn-primary btn-lg" onclick="App.navigate('checkin')">
+              Start Mood Check-In ✨
+            </button>
+            <button class="btn btn-secondary btn-lg" onclick="App.navigate('games')">
+              Play Zen Games 🎮
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Action Grid -->
+      <div class="grid-4" style="margin-bottom: 3rem;">
+        <div class="card card-interactive" onclick="App.navigate('checkin')">
+          <div style="font-size: 2rem; margin-bottom: 0.75rem;">📝</div>
+          <h3 class="card-title">Daily Mood Check-In</h3>
+          <p style="font-size: 0.9rem;">Record feelings, sleep quality, and journal reflections.</p>
+        </div>
+
+        <div class="card card-interactive" onclick="App.navigate('assessment')">
+          <div style="font-size: 2rem; margin-bottom: 0.75rem;">📊</div>
+          <h3 class="card-title">Stress Assessment</h3>
+          <p style="font-size: 0.9rem;">Quick 4-question evaluation with personalized score.</p>
+        </div>
+
+        <div class="card card-interactive" onclick="App.navigate('games')">
+          <div style="font-size: 2rem; margin-bottom: 0.75rem;">🎮</div>
+          <h3 class="card-title">Zen Games & Play</h3>
+          <p style="font-size: 0.9rem;">Playful stress busters: bubble pop, lotus chimes & orbit flow.</p>
+        </div>
+
+        <div class="card card-interactive" onclick="App.navigate('activities')">
+          <div style="font-size: 2rem; margin-bottom: 0.75rem;">🌊</div>
+          <h3 class="card-title">Calm Hub & Sounds</h3>
+          <p style="font-size: 0.9rem;">Sound oasis, 5-4-3-2-1 grounding, and CBT thought reframing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 2: MOOD CHECK-IN
+         ========================================================================== -->
+    <section id="section-checkin" class="section">
+      <button class="btn-back" onclick="App.navigate('home')" title="Return to Home">
+        ← Back to Home
+      </button>
+
+      <div class="section-header">
+        <span class="badge">📝 Daily Check-In</span>
+        <h2>How are you feeling right now?</h2>
+        <p>Acknowledge your emotional state without judgment. Every feeling is valid.</p>
+      </div>
+
+      <div style="max-width: 780px; margin: 0 auto;">
+        <form id="mood-checkin-form" class="card glass-panel" style="padding: 2.25rem;">
+          
+          <!-- Mood Selection Grid -->
+          <div class="form-group">
+            <label class="form-label">
+              <span>Select Primary Emotion</span>
+            </label>
+            <div class="mood-grid">
+              <div class="mood-btn selected" data-mood="calm">
+                <span class="mood-emoji">😌</span>
+                <span class="mood-label">Calm</span>
+              </div>
+              <div class="mood-btn" data-mood="joyful">
+                <span class="mood-emoji">✨</span>
+                <span class="mood-label">Joyful</span>
+              </div>
+              <div class="mood-btn" data-mood="content">
+                <span class="mood-emoji">😊</span>
+                <span class="mood-label">Content</span>
+              </div>
+              <div class="mood-btn" data-mood="anxious">
+                <span class="mood-emoji">😰</span>
+                <span class="mood-label">Anxious</span>
+              </div>
+              <div class="mood-btn" data-mood="stressed">
+                <span class="mood-emoji">😫</span>
+                <span class="mood-label">Stressed</span>
+              </div>
+              <div class="mood-btn" data-mood="fatigued">
+                <span class="mood-emoji">🥱</span>
+                <span class="mood-label">Fatigued</span>
+              </div>
+              <div class="mood-btn" data-mood="sad">
+                <span class="mood-emoji">🥺</span>
+                <span class="mood-label">Sad</span>
+              </div>
+              <div class="mood-btn" data-mood="angry">
+                <span class="mood-emoji">😤</span>
+                <span class="mood-label">Frustrated</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sleep & Energy Sliders -->
+          <div class="grid-2" style="margin-bottom: 1rem;">
+            <div class="form-group">
+              <label class="form-label" for="sleep-slider">
+                <span>Sleep Duration</span>
+                <span class="value-pill" id="sleep-val-text">7.5 hrs</span>
+              </label>
+              <input type="range" id="sleep-slider" class="range-slider" min="3" max="12" step="0.5" value="7.5">
+              <div class="slider-labels">
+                <span>3h</span>
+                <span>7.5h</span>
+                <span>12h</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="energy-slider">
+                <span>Energy Level</span>
+                <span class="value-pill" id="energy-val-text">6/10</span>
+              </label>
+              <input type="range" id="energy-slider" class="range-slider" min="1" max="10" step="1" value="6">
+              <div class="slider-labels">
+                <span>Low (1)</span>
+                <span>Moderate (5)</span>
+                <span>High (10)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Focus Slider -->
+          <div class="form-group">
+            <label class="form-label" for="focus-slider">
+              <span>Mental Focus & Clarity</span>
+              <span class="value-pill">Rating 1-10</span>
+            </label>
+            <input type="range" id="focus-slider" class="range-slider" min="1" max="10" step="1" value="6">
+          </div>
+
+          <!-- Context Tags -->
+          <div class="form-group">
+            <label class="form-label">
+              <span>What is influencing your mood? (Select all that apply)</span>
+            </label>
+            <div class="tag-container" id="checkin-tags">
+              <span class="tag-chip" data-tag="Work">💼 Work</span>
+              <span class="tag-chip" data-tag="Relationships">❤️ Relationships</span>
+              <span class="tag-chip" data-tag="Health">🩺 Physical Health</span>
+              <span class="tag-chip" data-tag="Finances">💳 Finances</span>
+              <span class="tag-chip" data-tag="Social">👥 Social</span>
+              <span class="tag-chip" data-tag="Academics">📚 Studies</span>
+              <span class="tag-chip" data-tag="Sleep">🌙 Sleep</span>
+              <span class="tag-chip" data-tag="Self-Care">🧘 Self-Care</span>
+              <span class="tag-chip" data-tag="Nature">🍃 Outdoors</span>
+            </div>
+          </div>
+
+          <!-- Journal Note -->
+          <div class="form-group">
+            <label class="form-label" for="checkin-notes">
+              <span>Daily Reflection Journal (Optional)</span>
+            </label>
+            <textarea id="checkin-notes" class="form-textarea" placeholder="Write any thoughts, observations, or things you are processing today..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+            Save Daily Check-In 🌱
+          </button>
+        </form>
+
+        <!-- Post Check-In Instant Recommendations Container -->
+        <div id="post-checkin-recommendations" style="display: none; margin-top: 2.5rem;">
+          <div class="card glass-panel" style="padding: 2rem;">
+            <div style="text-align: center; margin-bottom: 1.5rem;">
+              <span class="badge">✨ Personalized Guidance</span>
+              <h3>Recommended for your current state</h3>
+              <p>Based on your check-in, here are three restorative activities tailored for you:</p>
+            </div>
+            <div class="grid-3" id="post-checkin-rec-cards"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 3: STRESS ASSESSMENT (PSS-4)
+         ========================================================================== -->
+    <section id="section-assessment" class="section">
+      <button class="btn-back" onclick="App.navigate('home')" title="Return to Home">
+        ← Back to Home
+      </button>
+
+      <div class="section-header">
+        <span class="badge">📊 Quick Clinical Assessment</span>
+        <h2>Perceived Stress Assessment</h2>
+        <p>A quick 4-question evaluation to help you gauge your stress levels, perceived control, and coping balance in under a minute.</p>
+      </div>
+
+      <div style="max-width: 800px; margin: 0 auto;">
+        <!-- Questionnaire Form -->
+        <form id="assessment-form">
+          <div id="assessment-questions-container">
+            <!-- Dynamically populated by assessment.js -->
+          </div>
+
+          <div style="margin-top: 2rem; text-align: center;">
+            <button type="submit" class="btn btn-primary btn-lg" style="min-width: 280px;">
+              Calculate My Stress Score →
+            </button>
+          </div>
+        </form>
+
+        <!-- Results Card (Hidden by default) -->
+        <div id="assessment-results-card" class="card glass-panel" style="display: none; padding: 2.5rem; text-align: center;">
+          <span class="badge" style="margin-bottom: 0.5rem;">Assessment Results</span>
+          <h2 style="margin-bottom: 0.5rem;">Your Stress Evaluation</h2>
+          
+          <div style="margin: 1.5rem 0;">
+            <div id="assessment-score-value" style="font-family: var(--font-display); font-size: 3.5rem; font-weight: 700; color: var(--primary); line-height: 1;">
+              4 / 20
+            </div>
+            <div style="margin-top: 0.75rem;">
+              <span id="assessment-level-badge" class="badge" style="font-size: 1rem; padding: 0.45rem 1.2rem;">Low stress (4–8)</span>
+            </div>
+          </div>
+
+          <!-- Gauge Progress Bar -->
+          <div style="max-width: 480px; margin: 1.5rem auto; background: var(--bg-tertiary); height: 12px; border-radius: var(--radius-full); overflow: hidden; border: 1px solid var(--border-subtle);">
+            <div id="assessment-gauge-fill" style="width: 0%; height: 100%; transition: width 1s ease-out; background: var(--primary);"></div>
+          </div>
+          <div style="display: flex; justify-content: space-between; max-width: 480px; margin: 0 auto 1.5rem; font-size: 0.82rem; font-weight: 600; color: var(--text-muted);">
+            <span style="color: #48bb78;">🟢 4–8 Low</span>
+            <span style="color: #d69e2e;">🟡 9–14 Moderate</span>
+            <span style="color: #e53e3e;">🔴 15–20 High</span>
+          </div>
+
+          <p id="assessment-summary-text" style="font-size: 1.05rem; line-height: 1.6; max-width: 600px; margin: 0 auto 2rem; color: var(--text-main);">
+            Summary text...
+          </p>
+
+          <div style="text-align: left; margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 1rem;">Recommended Action Steps</h4>
+            <div id="assessment-rec-list"></div>
+          </div>
+
+          <button id="assessment-retake-btn" class="btn btn-secondary">
+            Retake Assessment ↺
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 4: WELLNESS HUB & ACTIVITIES
+         ========================================================================== -->
+    <section id="section-activities" class="section">
+      <button class="btn-back" onclick="App.navigate('home')" title="Return to Home">
+        ← Back to Home
+      </button>
+
+      <div class="section-header">
+        <span class="badge">🧘 Wellness Practice Hub</span>
+        <h2>Interactive Calming Exercises</h2>
+        <p>Science-backed techniques to calm your nervous system and restore inner equilibrium.</p>
+      </div>
+
+      <!-- Activity Filter Tabs -->
+      <div class="activity-filter-bar flex-center">
+        <button class="activity-tab-btn active" data-act="breathing">🫁 Breathing Visualizer</button>
+        <button class="activity-tab-btn" data-act="sound">🎵 Sound Oasis</button>
+      </div>
+
+      <!-- Panel 1: Breathing Visualizer -->
+      <div id="act-panel-breathing" class="activity-panel">
+        <div class="card glass-panel breathing-card">
+          <div class="breathing-modes">
+            <button class="breathing-mode-chip active" data-mode="478">4-7-8 Relaxing</button>
+            <button class="breathing-mode-chip" data-mode="box">Box Breathing (4-4-4-4)</button>
+            <button class="breathing-mode-chip" data-mode="resonance">Resonance (5.5s)</button>
+            <button class="breathing-mode-chip" data-mode="calm">Deep Calm (4-2-6)</button>
+          </div>
+
+          <p id="breathing-technique-desc" style="max-width: 520px; margin-bottom: 1.5rem; font-size: 0.95rem;">
+            Activates parasympathetic nervous system to quickly alleviate anxiety and invite sleep.
+          </p>
+
+          <div class="breathing-container">
+            <div class="breathing-circle-outer"></div>
+            <div id="breathing-circle" class="breathing-circle">
+              <div id="breathing-action" class="breathing-action-text">Ready</div>
+              <div id="breathing-timer" class="breathing-timer-text">Press Start</div>
+            </div>
+          </div>
+
+          <button id="breathing-start-btn" class="btn btn-primary btn-lg" style="min-width: 200px;">
+            Start Breathing
+          </button>
+          <div id="breathing-cycles" class="breathing-cycle-counter">Cycles completed: 0</div>
+        </div>
+      </div>
+
+      <!-- Panel 2: Sound Oasis Synthesizer Mixer -->
+      <div id="act-panel-sound" class="activity-panel" style="display: none;">
+        <div class="card glass-panel" style="padding: 2rem;">
+          <div class="flex-between" style="margin-bottom: 1.25rem; flex-wrap: wrap; gap: 0.5rem;">
+            <div>
+              <h3>Procedural Ambient Soundscapes</h3>
+              <p style="font-size: 0.9rem;">Synthesized in real-time via Web Audio API. 100% offline and uninterrupted.</p>
+            </div>
+            <button id="sound-stop-all" class="btn btn-secondary btn-sm">Mute All Sounds ⏹</button>
+          </div>
+
+          <div class="sound-grid">
+            <!-- Rain -->
+            <div class="sound-card" data-sound="rain">
+              <div class="sound-header">
+                <div class="sound-title-area">
+                  <span class="sound-icon-badge">🌧️</span>
+                  <span>Gentle Rain</span>
+                </div>
+                <button class="sound-toggle-btn">▶</button>
+              </div>
+              <input type="range" class="range-slider sound-volume" min="0" max="1" step="0.05" value="0.5">
+            </div>
+
+            <!-- Ocean -->
+            <div class="sound-card" data-sound="ocean">
+              <div class="sound-header">
+                <div class="sound-title-area">
+                  <span class="sound-icon-badge">🌊</span>
+                  <span>Ocean Waves</span>
+                </div>
+                <button class="sound-toggle-btn">▶</button>
+              </div>
+              <input type="range" class="range-slider sound-volume" min="0" max="1" step="0.05" value="0.5">
+            </div>
+
+            <!-- Forest -->
+            <div class="sound-card" data-sound="forest">
+              <div class="sound-header">
+                <div class="sound-title-area">
+                  <span class="sound-icon-badge">🍃</span>
+                  <span>Forest Wind</span>
+                </div>
+                <button class="sound-toggle-btn">▶</button>
+              </div>
+              <input type="range" class="range-slider sound-volume" min="0" max="1" step="0.05" value="0.5">
+            </div>
+
+            <!-- 432Hz Drone -->
+            <div class="sound-card" data-sound="drone">
+              <div class="sound-header">
+                <div class="sound-title-area">
+                  <span class="sound-icon-badge">🧘</span>
+                  <span>432Hz Theta Drone</span>
+                </div>
+                <button class="sound-toggle-btn">▶</button>
+              </div>
+              <input type="range" class="range-slider sound-volume" min="0" max="1" step="0.05" value="0.4">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 5: STRESS RELIEF & FUN ZEN GAMES ARCADE
+         ========================================================================== -->
+    <section id="section-games" class="section">
+      <button class="btn-back" onclick="App.navigate('home')" title="Return to Home">
+        ← Back to Home
+      </button>
+
+      <div class="section-header">
+        <span class="badge">🎮 Mindful Zen Arcade</span>
+        <h2>Interactive Stress Relief Games</h2>
+        <p>Engaging, playful, and soothing mini-games to release tension, boost positive dopamine, and reset your mental focus.</p>
+      </div>
+
+      <!-- Game Tab Filter Bar -->
+      <div class="game-filter-bar">
+        <button class="game-tab-btn active" data-game="tictactoe">❌⭕ Tic-Tac-Toe</button>
+        <button class="game-tab-btn" data-game="uno">🃏 Fast UNO Duel</button>
+        <button class="game-tab-btn" data-game="cargame">🏎️ Zen Car Rush</button>
+      </div>
+
+      <!-- Game 1: Tic-Tac-Toe -->
+      <div id="game-panel-tictactoe" class="game-panel">
+        <div class="card glass-panel" style="padding: 2rem; max-width: 640px; margin: 0 auto; text-align: center;">
+          <div class="game-scoreboard">
+            <div>
+              <h3 style="margin-bottom: 0.2rem;">Mindful Tic-Tac-Toe</h3>
+              <p style="font-size: 0.85rem;">Play against Zen Bot AI or Pass & Play with a friend.</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <div class="game-stat-badge">
+                <span class="label">X Wins:</span>
+                <span id="ttt-score-x">0</span>
+              </div>
+              <div class="game-stat-badge">
+                <span class="label">O Wins:</span>
+                <span id="ttt-score-o">0</span>
+              </div>
+              <div class="game-stat-badge">
+                <span class="label">Draws:</span>
+                <span id="ttt-score-draw">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ttt-container">
+            <div class="ttt-controls-bar">
+              <span id="ttt-status" class="ttt-status-pill">Your Turn (X)</span>
+              <div style="display: flex; gap: 0.5rem;">
+                <select id="ttt-mode-select" class="form-input" style="padding: 0.35rem 0.8rem; font-size: 0.85rem; width: auto;">
+                  <option value="ai">vs Zen Bot 🤖</option>
+                  <option value="pvp">Pass & Play 👥</option>
+                </select>
+                <button id="ttt-reset-btn" class="btn btn-secondary btn-sm">Restart ↺</button>
+              </div>
+            </div>
+
+            <div id="ttt-board" class="ttt-board"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 2: Fast UNO Zen Card Duel -->
+      <div id="game-panel-uno" class="game-panel" style="display: none;">
+        <div class="card glass-panel" style="padding: 1.75rem; max-width: 820px; margin: 0 auto;">
+          <div class="game-scoreboard">
+            <div>
+              <h3 style="margin-bottom: 0.2rem;">Fast UNO Card Duel</h3>
+              <p style="font-size: 0.85rem;">Match by color or number! Use Skip, +2, +4, and Wild cards to empty your hand first.</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+              <div class="game-stat-badge">
+                <span class="label">You:</span>
+                <span id="uno-score-player">0</span>
+              </div>
+              <div class="game-stat-badge">
+                <span class="label">Zen Bot:</span>
+                <span id="uno-score-ai">0</span>
+              </div>
+              <button id="uno-deal-btn" class="btn btn-primary btn-sm">Deal New Round 🎴</button>
+            </div>
+          </div>
+
+          <div class="uno-arena">
+            <!-- AI Bot Hand (Facing down) -->
+            <div class="uno-ai-hand-area">
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-muted);">🤖 Zen Bot's Hand</div>
+              <div id="uno-ai-hand" class="uno-card-row"></div>
+            </div>
+
+            <!-- Center Discard & Deck Pile -->
+            <div class="uno-center-table">
+              <!-- Draw Deck -->
+              <div class="uno-deck-pile">
+                <button id="uno-deck-btn" class="uno-deck-btn" title="Click to Draw a Card">
+                  <span>DRAW</span>
+                  <span style="font-size: 0.72rem; opacity: 0.8;">DECK</span>
+                </button>
+                <span style="font-size: 0.78rem; color: var(--text-muted);">Click to Draw</span>
+              </div>
+
+              <!-- Discard Top Card -->
+              <div class="uno-discard-pile">
+                <div id="uno-discard-card" class="uno-card card-red">
+                  <span class="uno-card-value-corner">7</span>
+                  <span class="uno-card-value-center">7</span>
+                  <span class="uno-card-value-corner" style="transform: rotate(180deg); align-self: flex-end;">7</span>
+                </div>
+                <span id="uno-active-color-pill" class="value-pill" style="font-size: 0.78rem; font-weight: 700;">Active Color: RED</span>
+              </div>
+            </div>
+
+            <!-- Turn Banner -->
+            <div id="uno-banner-status" class="uno-banner-status">
+              Press "Deal New Round" to Start!
+            </div>
+
+            <!-- Player Hand (Facing up) -->
+            <div>
+              <div style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); text-align: center; margin-bottom: 0.35rem;">
+                👤 Your Hand (Click glowing playable cards to play)
+              </div>
+              <div id="uno-player-hand" class="uno-player-hand"></div>
+            </div>
+
+            <!-- Wild Color Picker Modal -->
+            <div id="uno-color-picker" class="uno-color-picker-modal">
+              <h4 style="margin-bottom: 0.5rem;">Choose Wild Color</h4>
+              <div class="uno-color-grid">
+                <button class="uno-color-choice" data-color="red" style="background: #e53e3e;">RED</button>
+                <button class="uno-color-choice" data-color="blue" style="background: #3182ce;">BLUE</button>
+                <button class="uno-color-choice" data-color="green" style="background: #38a169;">GREEN</button>
+                <button class="uno-color-choice" data-color="yellow" style="background: #d69e2e;">YELLOW</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game 3: Zen Turbo Car Rush -->
+      <div id="game-panel-cargame" class="game-panel" style="display: none;">
+        <div class="card glass-panel" style="padding: 1.75rem; max-width: 680px; margin: 0 auto; text-align: center;">
+          <div class="game-scoreboard">
+            <div>
+              <h3 style="margin-bottom: 0.2rem;">Zen Turbo Car Rush</h3>
+              <p style="font-size: 0.85rem;">Steer across lanes, dodge traffic, collect energy sparks ⚡ and stars ⭐!</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+              <div class="game-stat-badge">
+                <span class="label">Distance:</span>
+                <span id="car-dist-val">0m</span>
+              </div>
+              <div class="game-stat-badge">
+                <span class="label">Speed:</span>
+                <span id="car-speed-val">0 km/h</span>
+              </div>
+              <div class="game-stat-badge">
+                <span class="label">Coins:</span>
+                <span id="car-coins-val">0</span>
+              </div>
+              <div class="game-stat-badge">
+                <span class="label">Best:</span>
+                <span id="car-best-val">0</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="car-game-wrapper">
+            <div class="car-arena">
+              <canvas id="car-canvas"></canvas>
+
+              <!-- Start Overlay Screen -->
+              <div id="car-start-overlay" class="car-overlay-screen">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">🏎️</div>
+                <h3 style="font-size: 1.6rem; margin-bottom: 0.5rem;">Zen Highway Cruise</h3>
+                <p style="font-size: 0.9rem; color: var(--text-muted); max-width: 320px; margin-bottom: 1.5rem;">
+                  Use <strong>Arrow Keys / A & D</strong> to steer. Collect ⚡ Coins, 🛡️ Shields, and ⭐ Stars!
+                </p>
+                <button id="car-start-btn" class="btn btn-primary btn-lg" style="min-width: 180px;">
+                  Drive Now 🚀
+                </button>
+              </div>
+
+              <!-- Game Over Overlay Screen -->
+              <div id="car-gameover-overlay" class="car-overlay-screen" style="display: none;">
+                <div style="font-size: 3rem; margin-bottom: 0.5rem;">💥</div>
+                <h3 style="font-size: 1.6rem; color: #e53e3e; margin-bottom: 0.5rem;">Drive Completed!</h3>
+                <p style="font-size: 0.95rem; margin-bottom: 0.5rem;">
+                  Distance: <strong id="car-final-dist" style="color: var(--primary);">0m</strong> | Total Score: <strong id="car-final-score" style="color: #ecc94b;">0</strong>
+                </p>
+                <button id="car-restart-btn" class="btn btn-primary btn-lg" style="margin-top: 1rem; min-width: 180px;">
+                  Drive Again ↺
+                </button>
+              </div>
+            </div>
+
+            <!-- On-Screen Controls HUD (for Mobile / Easy Touch & Click) -->
+            <div class="car-controls-hud">
+              <button id="car-btn-left" class="car-ctrl-btn" title="Steer Left">
+                <span>◀</span>
+                <span>LEFT</span>
+              </button>
+              <button id="car-btn-boost" class="car-ctrl-btn car-boost-btn" title="Hold to Nitro Boost">
+                <span>🚀</span>
+                <span>NITRO BOOST</span>
+              </button>
+              <button id="car-btn-right" class="car-ctrl-btn" title="Steer Right">
+                <span>RIGHT</span>
+                <span>▶</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SECTION 6: PROGRESS DASHBOARD & ANALYTICS
+         ========================================================================== -->
+    <section id="section-dashboard" class="section">
+      <button class="btn-back" onclick="App.navigate('home')" title="Return to Home">
+        ← Back to Home
+      </button>
+
+      <div class="section-header">
+        <span class="badge">📈 Analytics & Trends</span>
+        <h2>Your Emotional Journey</h2>
+        <p>Visualize patterns in your moods, stress resilience, and wellness consistency over time.</p>
+      </div>
+
+      <!-- Stat Summary Cards -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon green">📝</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-total-logs">0</div>
+            <div class="stat-label">Total Check-Ins</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">🔥</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-streak">0 days</div>
+            <div class="stat-label">Current Calm Streak</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon blue">🌙</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-avg-sleep">--</div>
+            <div class="stat-label">Avg. Sleep Duration</div>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">⚡</div>
+          <div class="stat-info">
+            <div class="stat-value" id="stat-avg-stress">--</div>
+            <div class="stat-label">Avg. Energy Rating</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI / Pattern Insights Banner -->
+      <div class="insights-banner">
+        <div class="insight-icon">💡</div>
+        <div class="insight-content">
+          <h4>MindEase Pattern Insights</h4>
+          <p id="insight-text">Log check-ins to discover your personalized emotional patterns and sleep-stress correlations.</p>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="charts-grid">
+        <!-- Mood Distribution -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Mood Distribution</h3>
+            <span class="badge badge-pill">All Time</span>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="mood-dist-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- Energy & Sleep Trends -->
+        <div class="chart-card">
+          <div class="chart-header">
+            <h3>Energy & Sleep Trends</h3>
+            <div class="time-filter-group">
+              <button class="time-filter-btn" data-period="7">7D</button>
+              <button class="time-filter-btn active" data-period="14">14D</button>
+              <button class="time-filter-btn" data-period="30">30D</button>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="trend-line-chart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- 28-Day Consistency Calendar & Badges -->
+      <div class="grid-2" style="margin-bottom: 2rem;">
+        <div class="card glass-panel">
+          <div class="card-header">
+            <h3 class="card-title">28-Day Consistency Grid</h3>
+            <p style="font-size: 0.85rem;">Days you took time for mindful check-ins.</p>
+          </div>
+          <div class="calendar-heatmap" id="calendar-heatmap-container">
+            <!-- Injected by dashboard.js -->
+          </div>
+        </div>
+
+        <div class="card glass-panel">
+          <div class="card-header">
+            <h3 class="card-title">Mindful Milestones</h3>
+            <p style="font-size: 0.85rem;">Badges unlocked along your wellness journey.</p>
+          </div>
+          <div class="badge-grid" id="dashboard-badges">
+            <!-- Injected by dashboard.js -->
+          </div>
+        </div>
+      </div>
+
+      <!-- History & Timeline -->
+      <div class="card glass-panel" style="margin-bottom: 2.5rem;">
+        <div class="card-header flex-between" style="flex-wrap: wrap; gap: 0.5rem;">
+          <div>
+            <h3 class="card-title">Recent Check-In History</h3>
+            <p style="font-size: 0.85rem;">Your chronological journal entries and mood snapshots.</p>
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="App.navigate('checkin')">+ New Check-In</button>
+        </div>
+
+        <div class="timeline-list" id="dashboard-timeline">
+          <!-- Injected by dashboard.js -->
+        </div>
+      </div>
+
+      <!-- Data Management & Demo Generator -->
+      <div class="card glass-panel" style="padding: 1.5rem;">
+        <div class="flex-between" style="flex-wrap: wrap; gap: 1rem;">
+          <div>
+            <h4>Data & Privacy Controls</h4>
+            <p style="font-size: 0.85rem;">All data resides locally on your browser. You can backup, restore, or test with sample data anytime.</p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <button id="btn-load-demo" class="btn btn-secondary btn-sm">Load Sample Data 📊</button>
+            <button id="btn-export-data" class="btn btn-secondary btn-sm">Export JSON Backup ⬇</button>
+            <button id="btn-import-data" class="btn btn-secondary btn-sm">Import Backup ⬆</button>
+            <input type="file" id="import-file-input" accept=".json" style="display: none;">
+            <button id="btn-clear-data" class="btn btn-outline btn-sm" style="color: #e53e3e; border-color: #e53e3e;">Reset Data 🗑</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </div> <!-- End #main-app-content -->
+
+  <!-- ==========================================================================
+       OPEN APPLICATION MENU MODAL (App Launcher Grid)
+       ========================================================================== -->
+  <div id="app-menu-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="close-app-menu-modal">✕</button>
+
+      <!-- App Menu Header -->
+      <div class="app-menu-header">
+        <div class="app-menu-title-group">
+          <div class="brand-icon">🌱</div>
+          <div>
+            <h2>MindEase Application Menu</h2>
+            <p>Explore your complete suite of emotional wellness tools & modules</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 1: Core Navigation & Trackers -->
+      <div class="app-menu-category-title">Core Applications & Assessments</div>
+      <div class="app-menu-grid">
+        <div class="app-menu-card" onclick="App.showLandingView(); App.closeAppMenu();">
+          <div class="app-menu-card-icon" style="background: rgba(0, 0, 0, 0.15); color: #111;">✨</div>
+          <div class="app-menu-card-info">
+            <h4>Welcome Hero View</h4>
+            <p>Minimalist dark focus screen with quick launcher</p>
+          </div>
+        </div>
+
+        <div class="app-menu-card" onclick="App.navigate('home'); App.closeAppMenu();">
+          <div class="app-menu-card-icon" style="background: rgba(74, 124, 89, 0.15); color: #4a7c59;">🏠</div>
+          <div class="app-menu-card-info">
+            <h4>Home Sanctuary</h4>
+            <p>Daily reflection, greeting & tailored recommendations</p>
+          </div>
+        </div>
+
+        <div class="app-menu-card" onclick="App.navigate('checkin'); App.closeAppMenu();">
+          <div class="app-menu-card-icon" style="background: rgba(43, 108, 176, 0.15); color: #2b6cb0;">📝</div>
+          <div class="app-menu-card-info">
+            <h4>Mood Check-In</h4>
+            <p>Log daily feelings, sleep, focus & reflection notes</p>
+          </div>
+        </div>
+
+        <div class="app-menu-card" onclick="App.navigate('assessment'); App.closeAppMenu();">
+          <div class="app-menu-card-icon" style="background: rgba(114, 90, 184, 0.15); color: #725ab8;">📊</div>
+          <div class="app-menu-card-info">
+            <h4>Stress Assessment</h4>
+            <p>4-question validated PSS evaluation with score gauge</p>
+          </div>
+        </div>
+
+        <div class="app-menu-card" onclick="App.navigate('dashboard'); App.closeAppMenu();">
+          <div class="app-menu-card-info">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+              <div class="app-menu-card-icon" style="background: rgba(224, 122, 95, 0.15); color: #e07a5f;">📈</div>
+              <div>
+                <h4>Progress Dashboard</h4>
+                <p>Mood trends, streak calendar, insights & milestones</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 2: Interactive Wellness Practices -->
+      <div class="app-menu-category-title">Interactive Wellness & Therapy Hub</div>
+      <div class="app-menu-grid">
+        <div class="app-menu-card" onclick="Recommendations.launchActivity('act_478_breath'); App.closeAppMenu();">
+          <div class="app-menu-card-icon" style="background: rgba(72, 187, 120, 0.15); color: #48bb78;">🫁</div>
+          <div class="app-menu-card-info">
+            <h4>Breathing Visualizer</h4>
+            <p>4-7-8, Box Breathing & Resonance with audio pacer</p>
+          </div>
+        </div>
+
+        <div class="app-menu-card" onclick="Recommendations.launchActivity('act_ocean_sound'); App.closeAppMenu();">
+          <div class="app-menu-card-icon" style="background: rgba(47, 133, 138, 0.15); color: #2f858a;">🌊</div>
+          <div class="app-menu-card-info">
+            <h4>Sound Oasis</h4>
+            <p>Procedural rain, ocean, forest wind & 432Hz theta drone</p>
+          </div>
+        </div>
+
+        <div class="app-menu-card" onclick="Recommendations.launchActivity('act_54321_ground'); App.closeAppMenu();">
+          <div class="app-menu-card-icon" style="background: rgba(237, 137, 54, 0.15); color: #ed8936;">✋</div>
+          <div class="app-menu-card-info">
+            <h4>5-4-3-2-1 Grounding</h4>
+            <p>Immediate sensory de-escalation for acute anxiety</p>
+          </div>
+        </div>
+
+        <div class="app-menu-card" onclick="Recommendations.launchActivity('act_cbt_reframing'); App.closeAppMenu();">
+          <div class="app-menu-card-icon" style="background: rgba(128, 90, 213, 0.15); color: #805ad5;">🧠</div>
+          <div class="app-menu-card-info">
+            <h4>CBT Thought Reframer</h4>
+            <p>Challenge cognitive distortions with balanced reframing</p>
+          </div>
+        </div>
+
+        <div class="app-menu-card" onclick="Recommendations.launchActivity('act_body_scan'); App.closeAppMenu();">
+          <div class="app-menu-card-icon" style="background: rgba(233, 196, 106, 0.2); color: #d69e2e;">🧘</div>
+          <div class="app-menu-card-info">
+            <h4>Body Scan & PMR</h4>
+            <p>Progressive somatic relaxation for muscle tension</p>
+          </div>
+        </div>
+
+        <div class="app-menu-card" onclick="Recommendations.launchActivity('act_gratitude'); App.closeAppMenu();">
+          <div class="app-menu-card-icon" style="background: rgba(213, 63, 140, 0.15); color: #d53f8c;">✨</div>
+          <div class="app-menu-card-info">
+            <h4>Virtual Gratitude Jar</h4>
+            <p>Save and revisit small moments of joy and peace</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category 3: Crisis Support -->
+      <div class="app-menu-category-title">Safety & Emergency Support</div>
+      <div class="app-menu-grid">
+        <div class="app-menu-card" onclick="Emergency.openSosModal(); App.closeAppMenu();" style="border-color: rgba(229, 62, 62, 0.3); background: rgba(229, 62, 62, 0.04);">
+          <div class="app-menu-card-icon" style="background: rgba(229, 62, 62, 0.15); color: #e53e3e;">🛟</div>
+          <div class="app-menu-card-info">
+            <h4 style="color: #e53e3e;">Emergency SOS Helplines</h4>
+            <p>24/7 Suicide & Crisis Lifeline 988, Text Line & Global Hotlines</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- App Menu Footer -->
+      <div class="app-menu-footer">
+        <div style="font-size: 0.85rem; color: var(--text-muted);">
+          MindEase v1.0 • 100% Private Local Storage
+        </div>
+        <div style="display: flex; gap: 0.5rem;">
+          <button class="btn btn-secondary btn-sm" onclick="App.closeAppMenu(); document.getElementById('btn-load-demo')?.click();">Sample Data 📊</button>
+          <button class="btn btn-primary btn-sm" onclick="App.closeAppMenu();">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SOS Emergency Modal -->
+  <div id="sos-modal" class="modal-backdrop">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="close-sos-modal">✕</button>
+
+      <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+        <span style="font-size: 2rem;">🛟</span>
+        <div>
+          <h3 style="color: #e53e3e;">Emergency Support & Resources</h3>
+          <p style="font-size: 0.88rem;">Immediate, confidential help is available 24/7. You don't have to carry this alone.</p>
+        </div>
+      </div>
+
+      <!-- Quick Calm Button -->
+      <div style="background: var(--primary-subtle); padding: 1.25rem; border-radius: var(--radius-md); margin-bottom: 1.5rem; text-align: center; border: 1px solid var(--border-focus);">
+        <p style="font-weight: 700; color: var(--text-main); margin-bottom: 0.5rem;">Experiencing acute panic or overwhelm right now?</p>
+        <button id="emergency-ground-btn" class="btn btn-primary">
+          Launch Immediate 5-4-3-2-1 Grounding 🌿
+        </button>
+      </div>
+
+      <!-- Hotlines List -->
+      <div style="display: flex; flex-direction: column; gap: 0.85rem; margin-bottom: 1.5rem;">
+        <div class="card" style="padding: 1rem; border-left: 4px solid #e53e3e;">
+          <div style="font-weight: 700; color: var(--text-main);">988 Suicide & Crisis Lifeline (US & Canada)</div>
+          <p style="font-size: 0.85rem;">Free, confidential support 24/7. Call or text <strong>988</strong>.</p>
+        </div>
+
+        <div class="card" style="padding: 1rem; border-left: 4px solid #4299e1;">
+          <div style="font-weight: 700; color: var(--text-main);">Crisis Text Line</div>
+          <p style="font-size: 0.85rem;">Text <strong>HOME</strong> to <strong>741741</strong> to connect with a crisis counselor.</p>
+        </div>
+
+        <div class="card" style="padding: 1rem; border-left: 4px solid #805ad5;">
+          <div style="font-weight: 700; color: var(--text-main);">The Trevor Project (LGBTQ Youth)</div>
+          <p style="font-size: 0.85rem;">Call <strong>1-866-488-7386</strong> or text <strong>START</strong> to <strong>678-678</strong>.</p>
+        </div>
+
+        <div class="card" style="padding: 1rem; border-left: 4px solid #38b2ac;">
+          <div style="font-weight: 700; color: var(--text-main);">International Crisis Resources</div>
+          <p style="font-size: 0.85rem;">
+            UK: Samaritans <strong>116 123</strong> | India: Vandrevala <strong>+91 9999 666 555</strong> | Worldwide: <a href="https://www.befrienders.org" target="_blank" rel="noopener">befrienders.org</a>
+          </p>
+        </div>
+      </div>
+
+      <div style="background: var(--bg-tertiary); padding: 1rem; border-radius: var(--radius-md); font-size: 0.85rem; color: var(--text-muted);">
+        <strong>When to seek professional therapy:</strong> If intense anxiety, sleeplessness, or despair lasts for more than 2 consecutive weeks and interferes with daily tasks, consulting a licensed mental health professional can provide structured, specialized care.
+      </div>
+    </div>
+  </div>
+
+  <!-- Distress Alert Modal (Triggered by high stress score) -->
+  <div id="distress-modal" class="modal-backdrop">
+    <div class="modal-content" style="text-align: center;">
+      <button class="modal-close-btn" id="close-distress-modal">✕</button>
+
+      <div style="font-size: 3rem; margin-bottom: 0.75rem;">🌿</div>
+      <h3 style="margin-bottom: 0.5rem; color: var(--primary-dark);">We're checking in on you</h3>
+      <p id="distress-score-msg" style="font-size: 0.95rem; margin-bottom: 1.5rem; line-height: 1.6;">
+        Your recent check-in indicates significant stress and emotional load.
+      </p>
+
+      <div style="display: flex; flex-direction: column; gap: 0.75rem; max-width: 380px; margin: 0 auto 1.5rem;">
+        <button class="btn btn-primary" onclick="Recommendations.launchActivity('act_478_breath'); Emergency.closeDistressModal();">
+          Try 4-7-8 Breathing Now 🫁
+        </button>
+        <button class="btn btn-secondary" onclick="Emergency.closeDistressModal(); Emergency.openSosModal();">
+          View Crisis Helplines 🛟
+        </button>
+      </div>
+
+      <p style="font-size: 0.82rem; color: var(--text-muted);">
+        MindEase is a self-care aid and does not replace professional medical or psychiatric diagnosis.
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast Alert Notifications Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Application Logic Scripts -->
+  <script src="js/state.js"></script>
+  <script src="js/sound-engine.js"></script>
+  <script src="js/breathing.js"></script>
+  <script src="js/assessment.js"></script>
+  <script src="js/recommendations.js"></script>
+  <script src="js/emergency.js"></script>
+  <script src="js/demo-data.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
