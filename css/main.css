@@ -1,0 +1,299 @@
+/* ==========================================================================
+   MINDEASE — DESIGN TOKENS, CORE STYLES & CALM THEMES
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Outfit', var(--font-sans);
+  
+  /* Layout Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2.5rem;
+  
+  /* Borders & Shadows */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 32px;
+  --radius-full: 9999px;
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 8px 30px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --shadow-inner: inset 0 2px 4px rgba(0, 0, 0, 0.04);
+
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   THEME PALETTES (Sage, Ocean, Lavender, Midnight Dark)
+   ========================================================================== */
+
+/* 🌿 Theme 1: Gentle Sage (Default) */
+[data-theme="sage"] {
+  --primary: #4a7c59;
+  --primary-dark: #325a3d;
+  --primary-light: #689e78;
+  --primary-subtle: rgba(74, 124, 89, 0.12);
+  
+  --bg-primary: #f4f7f5;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eaebea;
+  
+  --text-main: #2d3b32;
+  --text-muted: #647569;
+  
+  --border-color: rgba(74, 124, 89, 0.15);
+  --border-focus: rgba(74, 124, 89, 0.4);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+
+  --gradient-background: linear-gradient(135deg, #f0f4f1 0%, #e6ebe7 100%);
+  --accent-color: #e07a5f;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-glow: 0 8px 32px rgba(74, 124, 89, 0.08);
+}
+
+/* 🌊 Theme 2: Tranquil Ocean */
+[data-theme="ocean"] {
+  --primary: #2d7da6;
+  --primary-dark: #1b5372;
+  --primary-light: #4c9fc9;
+  --primary-subtle: rgba(45, 125, 166, 0.12);
+  
+  --bg-primary: #f0f5f9;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #e3ecf2;
+  
+  --text-main: #1f3644;
+  --text-muted: #536d7e;
+  
+  --border-color: rgba(45, 125, 166, 0.15);
+  --border-focus: rgba(45, 125, 166, 0.4);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+
+  --gradient-background: linear-gradient(135deg, #ecf2f6 0%, #e1e9f0 100%);
+  --accent-color: #df9c57;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-glow: 0 8px 32px rgba(45, 125, 166, 0.08);
+}
+
+/* 💜 Theme 3: Soft Lavender */
+[data-theme="lavender"] {
+  --primary: #80689b;
+  --primary-dark: #58446e;
+  --primary-light: #a089bb;
+  --primary-subtle: rgba(128, 104, 155, 0.12);
+  
+  --bg-primary: #f6f3f8;
+  --bg-secondary: #ffffff;
+  --bg-tertiary: #eae4f0;
+  
+  --text-main: #3b2f4a;
+  --text-muted: #746387;
+  
+  --border-color: rgba(128, 104, 155, 0.15);
+  --border-focus: rgba(128, 104, 155, 0.4);
+  --border-subtle: rgba(0, 0, 0, 0.05);
+
+  --gradient-background: linear-gradient(135deg, #f2ecf5 0%, #e7dee9 100%);
+  --accent-color: #72a99b;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-glow: 0 8px 32px rgba(128, 104, 155, 0.08);
+}
+
+/* 🌌 Theme 4: Midnight Calm (Dark Mode) */
+[data-theme="dark"] {
+  --primary: #4ecdc4;
+  --primary-dark: #38b2ac;
+  --primary-light: #81e6d9;
+  --primary-subtle: rgba(78, 205, 196, 0.15);
+  
+  --bg-primary: #0a0f1d;
+  --bg-secondary: #121829;
+  --bg-tertiary: #1b2236;
+  
+  --text-main: #e2e8f0;
+  --text-muted: #94a3b8;
+  
+  --border-color: rgba(78, 205, 196, 0.2);
+  --border-focus: rgba(78, 205, 196, 0.5);
+  --border-subtle: rgba(255, 255, 255, 0.05);
+
+  --gradient-background: linear-gradient(135deg, #090e18 0%, #0d1527 100%);
+  --accent-color: #ff6b6b;
+  --card-bg: rgba(18, 24, 41, 0.65);
+  --card-glow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+/* ==========================================================================
+   GLOBAL RESET & ROOT STYLES
+   ========================================================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  color: var(--text-main);
+  background: var(--bg-primary);
+  background-image: var(--gradient-background);
+  min-height: 100vh;
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+  transition: background-color var(--transition-normal), color var(--transition-normal);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+button {
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-light);
+  border: 3px solid transparent;
+  background-clip: padding-box;
+}
+
+/* ==========================================================================
+   AMBIENT BACKGROUND CANVAS & STRUCTURAL CONTAINERS
+   ========================================================================== */
+
+#ambient-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.6;
+}
+
+#main-app-content {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-container {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 8rem var(--spacing-lg) var(--spacing-xl);
+}
+
+/* Section controls */
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+/* Utility Helpers */
+.hidden {
+  display: none !important;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spacing-lg);
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--spacing-lg);
+}
+
+/* Responsive Grids */
+@media (max-width: 992px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .grid-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .app-container {
+    padding: 7rem var(--spacing-md) var(--spacing-xl);
+  }
+}

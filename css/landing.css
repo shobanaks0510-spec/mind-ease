@@ -1,0 +1,167 @@
+/* ==========================================================================
+   MINDEASE — HERO LANDING SCREEN (MINIMAL DARK VIEW WITH LET'S START)
+   ========================================================================== */
+
+#hero-landing-view {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+  color: #ffffff;
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2.5rem;
+  overflow: hidden;
+}
+
+.landing-top-bar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+}
+
+.landing-theme-toggle {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.landing-theme-toggle:hover {
+  background: #ffffff;
+  color: #000000;
+  transform: rotate(30deg);
+}
+
+.landing-hero-center {
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  align-items: flex-start;
+  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.landing-title {
+  font-family: var(--font-display);
+  font-size: 4.8rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  text-align: left;
+}
+
+.landing-title-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.landing-cursor-icon {
+  color: #4ecdc4;
+  font-size: 3.2rem;
+  animation: blink-soft 2.5s infinite;
+  display: inline-block;
+  line-height: 1;
+}
+
+.landing-subtitle {
+  font-size: 1.25rem;
+  color: #888888;
+  max-width: 600px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* Let's start arrow button */
+.landing-start-btn {
+  background: #ffffff;
+  color: #000000;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 0.5rem 1.75rem 0.5rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.15rem;
+  font-family: var(--font-sans);
+  font-size: 1.15rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  margin-top: 1rem;
+}
+
+.landing-start-icon {
+  background: #000000;
+  color: #ffffff;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  transition: transform var(--transition-normal), background-color var(--transition-fast);
+}
+
+.landing-start-btn:hover {
+  background: #4ecdc4;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(78, 205, 196, 0.45);
+}
+
+.landing-start-btn:hover .landing-start-icon {
+  transform: translateX(5px);
+  background: #000000;
+  color: #4ecdc4;
+}
+
+@keyframes blink-soft {
+  0%, 100% { opacity: 0.15; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet and mobile overrides */
+@media (max-width: 768px) {
+  .landing-title {
+    font-size: 3rem;
+  }
+  .landing-cursor-icon {
+    font-size: 2.2rem;
+  }
+  .landing-subtitle {
+    font-size: 1.05rem;
+  }
+  #hero-landing-view {
+    padding: var(--spacing-lg);
+  }
+}
